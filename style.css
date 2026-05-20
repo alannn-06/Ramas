@@ -1,3 +1,104 @@
-body { font-family: sans-serif; background-color: #f4f4f4; color: #333; padding: 20px; }
-.comando { background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid #2ecc71; border-radius: 4px; }
-h1 { color: #2c3e50; }
+:root {
+    --bg-principal: #0f172a;    /* Azul oscuro profundo (Slate 900) */
+    --bg-tarjeta: #1e293b;      /* Azul grisáceo para los bloques (Slate 800) */
+    --texto-brillante: #f8fafc; /* Blanco suave para que no lastime los ojos */
+    --texto-mutado: #94a3b8;    /* Gris claro para descripciones */
+    --acento-git: #f1502f;      /* El naranja oficial de Git */
+    --acento-neon: #38bdf8;     /* Azul cian brillante para dinamismo */
+    --borde-tarjeta: #334155;   /* Línea sutil de separación */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--bg-principal); 
+    color: var(--texto-brillante); 
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+/* Limitar el ancho en pantallas grandes para que sea cómodo de leer */
+#contenedor, header {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. HEADER (Encabezado)
+   ========================================================================== */
+header { 
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px dashed var(--borde-tarjeta);
+    padding-bottom: 20px;
+}
+
+header h1 { 
+    color: var(--texto-brillante);
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    background: linear-gradient(to right, var(--acento-git), var(--acento-neon));
+    
+    background-clip: text; 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--texto-mutado);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   4. TARJETAS DE COMANDOS (.comando)
+   ========================================================================== */
+.comando { 
+    background: var(--bg-tarjeta); 
+    padding: 20px; 
+    margin-bottom: 16px; 
+    border-left: 5px solid var(--acento-neon); 
+    border-radius: 8px; 
+    border-top: 1px solid var(--borde-tarjeta);
+    border-right: 1px solid var(--borde-tarjeta);
+    border-bottom: 1px solid var(--borde-tarjeta);
+    
+    /* Sombra suave para dar efecto de elevación */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    
+    /* Animación suave para cuando pases el mouse */
+    transition: transform 0.2s ease, border-left-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto Hover: Al pasar el cursor, la tarjeta reacciona */
+.comando:hover {
+    transform: translateY(-2px);
+    border-left-color: var(--acento-git); /* Cambia al color de Git al interactuar */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* El comando en sí (ej. git init) */
+.comando h2 {
+    font-family: 'Courier New', Courier, monospace; /* Fuente tipo código */
+    color: var(--acento-neon);
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+.comando:hover h2 {
+    color: var(--texto-brillante); /* Resalta el comando al hacer hover */
+}
+
+/* Descripción del comando */
+.comando p {
+    color: var(--texto-mutado);
+    font-size: 1rem;
+}
